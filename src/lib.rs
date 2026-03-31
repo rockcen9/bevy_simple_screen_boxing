@@ -79,7 +79,7 @@ impl Plugin for CameraBoxingPlugin {
                 First,
                 images_changed.in_set(CameraBoxSet::DetectChanges).run_if(
                     on_message::<AssetEvent<Image>>
-                        .or(resource_changed_or_removed::<Assets<Image>>),
+                        .or_else(resource_changed_or_removed::<Assets<Image>>),
                 ),
             )
             .add_systems(
